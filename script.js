@@ -72,7 +72,8 @@ $$('[data-photo]').forEach(function (f) {
   var i = +f.dataset.photo, p = (C.photos || [])[i] || {};
   var box = el('div', 'img'); box.appendChild(el('div', 'ph', 'Photo ' + pad(i + 1) + ' goes here'));
   var img = new Image(); img.alt = p.alt || ''; img.decoding = 'async';
-  if (i > 0) img.loading = 'lazy';
+  img.loading = 'eager';
+  img.fetchPriority = i === 0 ? 'high' : 'auto';
   img.addEventListener('load', function () {
     box.classList.add('ok'); f.tabIndex = 0; f.setAttribute('role', 'button');
     f.setAttribute('aria-label', 'View full screen: ' + (p.alt || 'photograph ' + pad(i + 1)));
