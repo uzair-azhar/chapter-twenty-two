@@ -22,7 +22,7 @@ if (C.recipient) document.title = String(C.recipient).toUpperCase() + ' — Chap
 
 /* ---------- audio ---------- */
 var music = new Audio('assets/audio/music.mp3');
-music.loop = true; music.volume = 0.45; music.preload = 'auto';
+music.loop = true; music.volume = 0.45; music.preload = 'metadata';
 var musicOK = true, wantMusic = true;
 var paperSnd = new Audio('assets/audio/paper.mp3'); paperSnd.volume = 0.6; paperSnd.preload = 'auto';
 var paperOK = true, lastPaper = 0;
