@@ -70,7 +70,7 @@ lb.addEventListener('click', function (e) { if (e.target !== lbImg) closeLb(); }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 $$('[data-photo]').forEach(function (f) {
   var i = +f.dataset.photo, p = (C.photos || [])[i] || {};
-  var box = el('div', 'img'); box.appendChild(el('div', 'ph', 'Photo ' + pad(i + 1) + ' goes here'));
+  var box = el('div', 'img'); box.appendChild(el('div', 'ph', ''));
   var img = new Image(); img.alt = p.alt || ''; img.decoding = 'async';
   img.loading = 'eager';
   img.fetchPriority = i === 0 ? 'high' : 'auto';
