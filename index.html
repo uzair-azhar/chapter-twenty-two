@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UNZELA — Chapter 22</title>
+<meta name="theme-color" content="#321C14">
+<script>document.documentElement.className='js';window.__f=setTimeout(function(){document.documentElement.classList.add('rvfail')},5000);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C5 15.5 2.3 11.6 2.6 8A5 5 0 0 1 12 6.2 5 5 0 0 1 21.4 8C21.7 11.6 19 15.5 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="flower" viewBox="0 0 60 100"><path d="M30 98C30 72 28 56 30 34" stroke="#6b5a3a" fill="none" stroke-width="2"/><path d="M30 72c-12-4-17-13-17-13 11-2 16 5 17 13z" fill="#8a8f62" opacity=".7"/><g fill="#C9A3A0" opacity=".9" transform="translate(30 26)"><ellipse rx="6" ry="13" cy="-11"/><ellipse rx="6" ry="13" cy="-11" transform="rotate(72)"/><ellipse rx="6" ry="13" cy="-11" transform="rotate(144)"/><ellipse rx="6" ry="13" cy="-11" transform="rotate(216)"/><ellipse rx="6" ry="13" cy="-11" transform="rotate(288)"/></g><circle cx="30" cy="26" r="4" fill="#A67B5B"/></symbol>
+ <symbol id="clip" viewBox="0 0 30 80"><path d="M10 72V18a8 8 0 0 1 16 0v46a5 5 0 0 1-10 0V24" fill="none" stroke="#8c7a64" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="progress" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- COVER -->
+<section id="cover" aria-label="Scrapbook cover">
+ <div class="scene">
+  <div class="book" id="book">
+   <div class="pages" aria-hidden="true"></div>
+   <div class="front">
+    <div class="frame">
+     <h1 data-t="cover.title"></h1>
+     <p class="chap" data-t="cover.chapter"></p>
+     <p class="cdate" data-t="cover.date"></p>
+     <p class="tag" data-t="cover.tagline"></p>
+     <p class="made" data-t="cover.madeWith"></p>
+    </div>
+    <button type="button" id="ribbonBtn" class="ribbon" data-aria="cover.ribbonLabel">
+     <span class="bh"></span>
+     <svg class="bow" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 52C40 28 12 30 14 50c2 18 30 14 46 4zM60 52C80 28 108 30 106 50c-2 18-30 14-46 4z" fill="#A9777A"/><path d="M60 56L40 108l14-8 6 10 6-10 14 8z" fill="#8f5f62"/><circle cx="60" cy="54" r="9" fill="#9a676a"/></svg>
+    </button>
+   </div>
+  </div>
+  <p class="hint hand" data-t="cover.hint"></p>
+ </div>
+</section>
+
+<div id="app">
+<div class="ctl" id="ctl">
+ <button type="button" id="playBtn" aria-label="Pause music" aria-pressed="true">❚❚</button>
+ <button type="button" id="muteBtn" aria-label="Mute music" aria-pressed="false">♪</button>
+</div>
+<div class="sheet">
+
+<!-- CH 1 -->
+<section class="ch" id="ch1">
+ <div class="pw big rv"><span class="tape t1"></span><svg class="fl f1" aria-hidden="true"><use href="#flower"/></svg><svg class="fl f2" aria-hidden="true"><use href="#flower"/></svg><figure data-photo="0" style="--r:-2.5deg"></figure></div>
+ <header class="chh rv"><span class="lab hand" data-t="opening.label"></span><h2 class="hw" data-t="opening.title"></h2></header>
+ <div class="paper rv"><div class="paras" data-paras="opening.text"></div><p class="hand note" data-t="opening.note"></p></div>
+ <button type="button" class="hh" data-heart="0" style="top:38%;right:7%" aria-label="A hidden heart"><svg><use href="#heart"/></svg></button>
+</section>
+
+<!-- CH 2 -->
+<section class="ch" id="ch2">
+ <header class="chh rv"><span class="lab hand" data-t="friendship.label"></span><h2 class="hw" data-t="friendship.title"></h2></header>
+ <div class="row2">
+  <div class="pw rv"><span class="tape t2"></span><figure data-photo="1" style="--r:2deg"></figure></div>
+  <div class="stamp rv" aria-hidden="true"><span data-t="friendship.stamp"></span></div>
+ </div>
+ <div class="paper rv"><div class="paras" data-paras="friendship.text"></div></div>
+ <ol class="timeline rv" data-list="friendship.timeline"></ol>
+</section>
+
+<!-- CH 3 -->
+<section class="ch" id="ch3">
+ <header class="chh rv"><span class="lab hand" data-t="septemberOctober.label"></span><h2 class="hw" data-t="septemberOctober.title"></h2></header>
+ <div class="collage">
+  <div class="pw c1 rv"><span class="tape t1"></span><figure data-photo="2" style="--r:-3deg"></figure><span class="dt hand" data-t="septemberOctober.dateSeptember"></span></div>
+  <div class="pw c2 rv"><svg class="clip" aria-hidden="true"><use href="#clip"/></svg><figure data-photo="3" style="--r:2.5deg"></figure><span class="dt hand" data-t="septemberOctober.dateOctober"></span></div>
+  <div class="pw c3 rv"><span class="tape t2"></span><figure data-photo="4" style="--r:-1.5deg"></figure></div>
+  <div class="ticket rv" aria-hidden="true"><b data-t="septemberOctober.ticket.title"></b><span data-t="septemberOctober.ticket.line1"></span><span data-t="septemberOctober.ticket.line2"></span></div>
+  <div class="receipt rv" aria-hidden="true"><b data-t="septemberOctober.receipt.title"></b><span data-t="septemberOctober.receipt.line1"></span><span data-t="septemberOctober.receipt.line2"></span><span data-t="septemberOctober.receipt.line3"></span></div>
+  <span class="stain s1" aria-hidden="true"></span><span class="stain s2" aria-hidden="true"></span>
+ </div>
+ <div class="tw rv"><div class="paper torn"><div class="paras" data-paras="septemberOctober.text"></div></div></div>
+ <button type="button" class="hh" data-heart="1" style="bottom:4%;left:8%" aria-label="A hidden heart"><svg><use href="#heart"/></svg></button>
+</section>
+
+<!-- CH 4 -->
+<section class="ch" id="ch4">
+ <header class="chh rv"><span class="lab hand" data-t="firstMemories.label"></span><h2 class="hw" data-t="firstMemories.title"></h2></header>
+ <div class="pw rv"><span class="tape t1"></span><figure data-photo="5" style="--r:-1.5deg"></figure><span class="annot hand" data-t="firstMemories.annotation"></span><svg class="hrt" aria-hidden="true"><use href="#heart"/></svg></div>
+ <div class="paper quiet rv"><div class="paras" data-paras="firstMemories.text"></div></div>
+ <button type="button" class="fold rv" id="foldBtn" aria-expanded="false"><span class="fl1 hand" data-t="firstMemories.foldedLabel"></span><span class="fl2 paras" id="foldText"></span></button>
+</section>
+
+<!-- CH 5 -->
+<section class="ch" id="ch5">
+ <header class="chh rv"><span class="lab hand" data-t="sushiBowl.label"></span><h2 class="hw" data-t="sushiBowl.title"></h2></header>
+ <div class="row2 sb">
+  <div class="pw rv"><span class="tape t2"></span><figure data-photo="6" style="--r:-2deg"></figure></div>
+  <div class="pw rv"><svg class="clip" aria-hidden="true"><use href="#clip"/></svg><figure data-photo="7" style="--r:2.2deg"></figure></div>
+ </div>
+ <div class="paper rv"><div class="paras" data-paras="sushiBowl.text"></div></div>
+ <ul class="tags rv" data-list="sushiBowl.notes"></ul>
+ <div class="doodles rv" aria-hidden="true">
+  <svg viewBox="0 0 60 60" width="56"><path d="M12 24h30v14a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="#F6EFE0" stroke="#634832" stroke-width="2"/><path d="M42 28h5a6 6 0 0 1 0 12h-5" fill="none" stroke="#634832" stroke-width="2"/><path d="M20 20c-3-4 3-6 0-10M28 20c-3-4 3-6 0-10M36 20c-3-4 3-6 0-10" fill="none" stroke="#A67B5B" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <svg viewBox="0 0 70 50" width="70"><rect x="6" y="14" width="58" height="24" rx="2" fill="#C9A37A" stroke="#634832" stroke-width="2" transform="rotate(-8 35 26)"/><path d="M16 14l-4 24M28 12l-4 24M40 10l-4 24M52 9l-4 24" stroke="#634832" stroke-width="1.4" transform="rotate(-8 35 26)"/></svg>
+  <svg viewBox="0 0 50 50" width="50" style="color:#A9777A"><use href="#heart"/></svg>
+  <svg viewBox="0 0 60 50" width="64"><rect x="8" y="10" width="44" height="30" fill="#4a2c20" stroke="#321C14" stroke-width="2" transform="rotate(5 30 25)"/><path d="M8 22h44M30 10v30" stroke="#321C14" stroke-width="1.4" transform="rotate(5 30 25)"/></svg>
+ </div>
+</section>
+
+<!-- CH 6 -->
+<section class="ch" id="ch6">
+ <header class="chh rv"><span class="lab hand" data-t="reasons.label"></span><h2 class="hw" data-t="reasons.title"></h2></header>
+ <p class="intro rv" data-t="reasons.intro"></p>
+ <div class="egrid" id="egrid" role="group" data-aria="reasons.title"></div>
+ <p class="counter hand" id="counter"></p>
+ <div class="rnote" id="rnote" role="status" aria-live="polite"><span class="rn hand" id="rnum"></span><p id="rtxt"></p></div>
+ <button type="button" class="hh" data-heart="2" style="top:9%;right:6%" aria-label="A hidden heart"><svg><use href="#heart"/></svg></button>
+</section>
+
+<!-- CH 7 -->
+<section class="ch" id="ch7">
+ <header class="chh rv"><span class="lab hand" data-t="future.label"></span><h2 class="hw" data-t="future.title"></h2></header>
+ <div class="scene2 rv" role="img" aria-label="Illustration: a cold winter evening street with warm lights, two people in coats, and a cup of black coffee">
+  <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+   <rect width="400" height="250" fill="#321C14"/>
+   <g fill="#4a2c20"><rect x="0" y="70" width="70" height="180"/><rect x="76" y="40" width="64" height="210"/><rect x="146" y="85" width="80" height="165"/><rect x="232" y="50" width="70" height="200"/><rect x="308" y="75" width="92" height="175"/></g>
+   <path d="M76 40l32-26 32 26M232 50l35-24 35 24" fill="#3b2218"/>
+   <g fill="#E8DCC5" opacity=".85"><rect x="14" y="95" width="10" height="14"/><rect x="40" y="130" width="10" height="14"/><rect x="92" y="70" width="10" height="14"/><rect x="112" y="120" width="10" height="14"/><rect x="160" y="110" width="12" height="16"/><rect x="190" y="150" width="12" height="16"/><rect x="250" y="80" width="10" height="14"/><rect x="276" y="125" width="10" height="14"/><rect x="326" y="100" width="12" height="16"/><rect x="360" y="140" width="12" height="16"/></g>
+   <rect x="0" y="205" width="400" height="45" fill="#2a170f"/>
+   <g stroke="#8c7a64" stroke-width="3"><path d="M52 205V140M340 205V135"/></g>
+   <circle cx="52" cy="136" r="9" fill="#F3D9A0"/><circle cx="340" cy="131" r="9" fill="#F3D9A0"/>
+   <ellipse cx="52" cy="140" rx="34" ry="18" fill="#F3D9A0" opacity=".12"/><ellipse cx="340" cy="135" rx="34" ry="18" fill="#F3D9A0" opacity=".12"/>
+   <g><path d="M170 205v-62a14 14 0 0 1 28 0v62z" fill="#8a5a44"/><circle cx="184" cy="128" r="11" fill="#E8DCC5"/><path d="M212 205v-56a13 13 0 0 1 26 0v56z" fill="#A9777A"/><circle cx="225" cy="136" r="10" fill="#E8DCC5"/><path d="M198 168l14 0" stroke="#E8DCC5" stroke-width="3" stroke-linecap="round"/></g>
+  </svg>
+  <svg class="cup" viewBox="0 0 60 60" aria-hidden="true"><path d="M12 28h30v12a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="#F6EFE0" stroke="#E8DCC5" stroke-width="2"/><ellipse cx="27" cy="28" rx="15" ry="3" fill="#321C14"/><path d="M42 31h4a5 5 0 0 1 0 10h-4" fill="none" stroke="#F6EFE0" stroke-width="2"/><path class="st" d="M21 22c-3-4 3-6 0-10M30 22c-3-4 3-6 0-10" fill="none" stroke="#E8DCC5" stroke-width="1.6" stroke-linecap="round"/></svg>
+ </div>
+ <div class="paper rv"><div class="paras" data-paras="future.text"></div></div>
+</section>
+
+<!-- CH 8 -->
+<section class="ch" id="ch8">
+ <header class="chh rv"><span class="lab hand" data-t="finalLetter.label"></span><h2 class="hw" data-t="finalLetter.title"></h2></header>
+ <div class="pw rv"><svg class="clip" aria-hidden="true"><use href="#clip"/></svg><figure data-photo="8" style="--r:1.5deg"></figure></div>
+ <article class="letter rv"><div class="paras" data-paras="finalLetter.text"></div><p class="sig hw" data-t="signature"></p></article>
+ <button type="button" class="hh" data-heart="3" style="bottom:3%;right:9%" aria-label="A hidden heart"><svg><use href="#heart"/></svg></button>
+</section>
+
+<!-- CH 9 -->
+<section class="ch" id="ch9">
+ <header class="chh rv"><span class="lab hand" data-t="birthdayCake.label"></span><h2 class="hw" data-t="birthdayCake.title"></h2></header>
+ <p class="intro rv" data-t="birthdayCake.prompt"></p>
+ <div class="cakebox rv">
+  <svg id="cake" viewBox="0 0 300 300" role="img" aria-label="Birthday cake with two candles and the number 22">
+   <ellipse cx="150" cy="268" rx="130" ry="16" fill="#E8DCC5" stroke="#A67B5B" stroke-width="2"/>
+   <rect x="52" y="190" width="196" height="76" rx="8" fill="#634832"/>
+   <path d="M52 200c14 12 22-2 38 8s24-6 40 6 26-8 42 4 26-6 40 4 24-6 36 2v-26H52z" fill="#F4EBDD"/>
+   <rect x="80" y="136" width="140" height="58" rx="8" fill="#C9A3A0"/>
+   <path d="M80 146c12 12 20-2 34 8s22-6 36 6 24-8 36 4 20-6 34 2v-20H80z" fill="#FFFFF0"/>
+   <text x="150" y="250" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="44" font-weight="600" fill="#FFFFF0">22</text>
+   <g fill="#FFFFF0" stroke="#A67B5B" stroke-width="1.4"><rect x="112" y="98" width="12" height="40" rx="2"/><rect x="176" y="98" width="12" height="40" rx="2"/></g>
+   <g stroke="#C9A3A0" stroke-width="2"><path d="M112 108l12 6M112 118l12 6M112 128l12 6M176 108l12 6M176 118l12 6M176 128l12 6"/></g>
+   <g class="flames"><path class="fm" d="M118 96c-9-10-3-20 0-26 3 6 9 16 0 26z" fill="#F0C27A"/><path class="fm f2" d="M182 96c-9-10-3-20 0-26 3 6 9 16 0 26z" fill="#F0C27A"/></g>
+   <g class="smoke" fill="none" stroke="#E8DCC5" stroke-width="2" stroke-linecap="round"><path d="M118 92c-6-8 6-12 0-22"/><path d="M182 92c-6-8 6-12 0-22"/></g>
+  </svg>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+ </div>
+ <div class="btnrow"><button type="button" class="pbtn" id="blowBtn" data-t="birthdayCake.blowButton"></button><button type="button" class="pbtn ghost" id="relightBtn" hidden data-t="birthdayCake.relightButton"></button></div>
+ <div class="wish paper" id="wish" hidden><div class="paras" data-paras="birthdayCake.wish"></div></div>
+</section>
+
+<!-- CH 10 -->
+<section class="ch" id="ch10">
+ <header class="chh rv"><span class="lab hand" data-t="secretLetter.label"></span><h2 class="hw" data-t="secretLetter.title"></h2></header>
+ <div class="envwrap rv" id="envwrap">
+  <button type="button" class="bigenv" id="sealBtn" aria-expanded="false" data-aria="secretLetter.sealLabel">
+   <span class="eb"></span><span class="ef"></span>
+   <span class="seal" aria-hidden="true"><svg><use href="#heart"/></svg></span>
+  </button>
+  <p class="seallines"><span data-t="secretLetter.line1"></span><br><span class="hand" data-t="secretLetter.line2"></span></p>
+  <div class="unfold" id="unfold"><div class="uin"><div class="sl paper">
+   <div class="paras" data-paras="secretLetter.message"></div>
+   <div class="pw"><figure data-photo="9" style="--r:-1.5deg"></figure></div>
+   <button type="button" class="pbtn ghost" id="closeEnv" data-t="secretLetter.closeButton"></button>
+  </div></div></div>
+ </div>
+ <button type="button" class="hh" data-heart="4" style="top:6%;left:7%" aria-label="A hidden heart"><svg><use href="#heart"/></svg></button>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+ <div class="paras rv" data-paras="closing.text"></div>
+ <p class="sig hw" data-t="signature"></p>
+ <button type="button" class="pbtn ghost" id="toTop" data-t="closing.toStart"></button>
+</footer>
+
+</div></div>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photograph"><button type="button" id="lbx" aria-label="Close photograph">×</button><img alt=""><p class="hand"></p></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
